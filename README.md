@@ -2,13 +2,13 @@
 
 **Todo pedido vira um acionamento numerado na hora em que chega, e nenhum some até o fechamento do mês.** Feito para uma empresa de pronta resposta, que perdia cobrança porque os pedidos ficavam espalhados em grupos de WhatsApp e, no fim do mês, ninguém achava mais o que tinha sido feito.
 
-Feito para usar no computador e no celular: a central trabalha no computador ou no celular, e o agente em campo manda notas e fotos pelo celular.
+Feito para usar no computador e no celular: a central trabalha no computador ou no celular, e a equipe de pronta resposta em campo manda notas e fotos pelo celular.
 
 > Este repositório é só a **apresentação** do projeto. O código e as telas são privados.
 
 | | |
 |---|---|
-| **23** telas | 22 da central e 1 página para o agente em campo, no celular e no computador |
+| **23** telas | 22 da central e 1 página para a equipe de pronta resposta em campo, no celular e no computador |
 | **24** migrações de banco | PostgreSQL, com 23 tabelas fechadas e acesso só por funções |
 | **102** funções públicas no banco | cada uma confere o perfil de quem chama |
 | **683** testes automáticos | 588 de banco, regras e servidor e 95 de tela no navegador, todos passando |
@@ -43,7 +43,7 @@ flowchart LR
     U1["Operacional"] --> P1["Abre, edita, anexa<br/>não vê preço nem cobrança"]
     U2["Supervisor"] --> P2["Libera foto que falta, com motivo<br/>reabre caso<br/>não vê cobrança"]
     U3["Administrativo"] --> P3["Preços, fechamento do mês<br/>DRE, usuários"]
-    U4["Agente em campo"] --> P4["Link de 3 dias<br/>só daquele acionamento"]
+    U4["Equipe de pronta resposta em campo"] --> P4["Link de 3 dias<br/>só daquele acionamento"]
     P1 & P2 & P3 --> F["Funções do banco<br/>conferem o perfil"]
     P4 --> W["Servidor confere o link"] --> F
     F --> T[("Tabelas fechadas<br/>ninguém lê direto")]
@@ -142,7 +142,7 @@ flowchart LR
 
 **Resultado:** O caso não fica preso sem fechamento. A tela mostra o cliente como "sem preço" e manda pedir o preço ao administrativo.
 
-### O agente em campo não tem login
+### A equipe de pronta resposta em campo não tem login
 **Decisão:** Um link por agente, que vence em 3 dias e só recebe notas e fotos daquele caso. O código vai depois do "#", que o navegador não manda ao servidor, e o banco guarda só uma versão embaralhada dele.
 
 **Resultado:** O código não fica em registro de acesso, e quem achar um link antigo não vê nada de outro caso.
